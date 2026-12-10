@@ -312,7 +312,8 @@ const H = {esc,fmt,fmtShort,daysTo,dateRow,upcoming,checklist,calcBox,schoolCard
   miniList(list){return `<div>${list.map(schoolCard).join('')}</div>`}
 };
 const routes = [
-  [/^$/, ()=>({html:P.home(H),nav:'',title:''})],
+  [/^$/, ()=>({html:P.home(H),nav:'',title:'',after:()=>P.pathInit(H)})],
+  [/^insider$/, ()=>({html:P.insider(H),nav:'insider',title:'Insider notes'})],
   [/^ages(?:\/([a-z]+))?$/, m=>({html:P.ages(H,m[1]),nav:'ages',title:'By age'})],
   [/^schools(\?.*)?$/, m=>({html:viewSchools(m[1]),nav:'schools',title:'Find a school',after:bindSchools})],
   [/^school\/([a-z0-9-]+)$/, m=>({html:viewSchool(m[1]),nav:'schools',title:(byId(m[1])||{}).name||'School'})],

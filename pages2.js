@@ -137,8 +137,13 @@ P.dates = H => {
     <span class="script">Mark your calendar</span>
     <h1>Dates and deadlines</h1>
     <p class="lede">Application windows for the school year starting August 2027, and the days off left in this one. The list updates itself as dates pass.</p>
-    <div class="stage-tabs"><a href="#/dates#apply">Applications and aid</a><a href="#/dates#year">The yearly rhythm</a><a href="#/dates#calendars">School calendars</a></div>
+    <div class="stage-tabs"><a href="#/dates#season">The season at a glance</a><a href="#/dates#apply">Applications and aid</a><a href="#/dates#year">The yearly rhythm</a><a href="#/dates#calendars">School calendars</a></div>
   </div></div>
+
+  <section id="season"><div class="wrap">
+    <div class="sec-head"><div><span class="script">The big picture</span><h2>Application season at a glance</h2><p>Nearly everything for next August happens between November and March. Here is how the windows overlap.</p></div></div>
+    ${P.season(H)}
+  </div></section>
 
   <section id="apply"><div class="wrap">
     <div class="sec-head"><div><span class="kicker">For August 2027</span><h2>Applications and aid</h2><p>Each line links to the page the date came from. Schools not listed here either take applications all year or had not posted fall 2027 dates when this guide was checked.</p></div></div>

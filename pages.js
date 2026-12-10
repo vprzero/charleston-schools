@@ -42,6 +42,8 @@ P.home = H => {
   </div>
 </div>
 
+${P.pathfinder()}
+
 <section class="upnext"><div class="wrap">
   <div class="sec-head"><div><span class="script">On the calendar</span><h2>Coming up next</h2></div><a class="more" href="#/dates">All dates and deadlines</a></div>
   <div class="g4 notes">${next.map(e=>`<div class="note"><span class="when">${e.end&&H.daysTo(e.date)<0?'Closes '+H.fmt(e.end):H.fmt(e.date)}</span><b>${H.esc(e.title)}</b></div>`).join('')}</div>
@@ -49,7 +51,7 @@ P.home = H => {
 
 <section><div class="wrap">
   <div class="sec-head center"><div><span class="script">Start here</span><h2>How old is your kiddo?</h2><p>Every stage has its own choices, its own deadlines and its own way in. Pick one and take it from there.</p></div></div>
-  <div class="stages">${D.stages.map(s=>`<a href="#/ages/${s.id}"><span class="age">${s.age}</span><b>${s.label}</b><span class="d">${s.d}</span></a>`).join('')}</div>
+  <div class="stages">${D.stages.map(s=>`<a href="#/ages/${s.id}">${P.icon(s.id)}<span class="age">${s.age}</span><b>${s.label}</b><span class="d">${s.d}</span></a>`).join('')}</div>
 </div></section>
 
 <section class="blk b-blue"><div class="wrap">
@@ -60,6 +62,7 @@ P.home = H => {
     <div class="card"><span class="num">03</span><h3>The free options have applications too.</h3><p>Magnet schools, public Montessori, charter schools and public 4K are all free, and none of them is automatic. Each has its own form and its own window. Your zoned school is the only one that has to take you.</p><a class="more" href="#/schools?kind=public">Browse the public options</a></div>
     <div class="card"><span class="num">04</span><h3>Infant care is the tightest market in town.</h3><p>In a 2024 survey of providers in the three counties, 45% had no openings at all and 83% had turned a family away in the past year. If you are expecting, get on lists now.</p><a class="more" href="#/ages/baby">Baby and toddler guide</a></div>
   </div>
+  <div class="btn-row" style="justify-content:center"><a class="btn" href="#/insider">Read all ${P.insiderCount} insider notes</a></div>
 </div></section>
 
 <section><div class="wrap g2" style="align-items:start">
@@ -82,10 +85,10 @@ P.home = H => {
   <div class="places">${['shem','oak','folly','summerville'].map(k=>{const p=P.photos[k];const n=D.schools.filter(x=>x.area===p.area).length;return `<a href="#/schools?area=${encodeURIComponent(p.area)}"><img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async"><span class="mono">${p.cap}</span><b>${p.area}</b><span class="n">${n} schools listed</span></a>`}).join('')}</div>
   <p class="fine" style="margin:10px 0 28px">Photographs from Wikimedia Commons. <a href="#/about">Credits</a>.</p>
   <div class="g4">
-    <a class="card" href="#/schools?kind=zoned"><span class="num">${count(['zoned'])}</span><h3>Zoned public</h3><p>The neighborhood school your address is assigned to. Free, and guaranteed.</p></a>
-    <a class="card" href="#/schools?kind=magnet"><span class="num">${count(['magnet'])}</span><h3>Magnet & choice</h3><p>District schools you apply to: by lottery, by academic record or by audition.</p></a>
-    <a class="card" href="#/schools?kind=charter"><span class="num">${count(['charter'])}</span><h3>Public charter</h3><p>Free public schools run independently. Lottery when there are more applicants than seats.</p></a>
-    <a class="card" href="#/schools?kind=private"><span class="num">${count(['private','preschool'])}</span><h3>Private & preschool</h3><p>Independent, Catholic, Christian, Jewish and Montessori schools, with published tuition.</p></a>
+    <a class="card typecard" href="#/schools?kind=zoned">${P.icon('home')}<span class="num">${count(['zoned'])}</span><h3>Zoned public</h3><p>The neighborhood school your address is assigned to. Free, and guaranteed.</p><ol class="flow"><li>Look up your address</li><li>Register</li><li>You’re in</li></ol></a>
+    <a class="card typecard" href="#/schools?kind=magnet">${P.icon('magnet')}<span class="num">${count(['magnet'])}</span><h3>Magnet & choice</h3><p>District schools you apply to: by lottery, by academic record or by audition.</p><ol class="flow"><li>Apply in winter</li><li>Lottery, test or audition</li><li>Offer in spring</li></ol></a>
+    <a class="card typecard" href="#/schools?kind=charter">${P.icon('ticket')}<span class="num">${count(['charter'])}</span><h3>Public charter</h3><p>Free public schools run independently. Lottery when there are more applicants than seats.</p><ol class="flow"><li>Apply to the school</li><li>Lottery if it’s full</li><li>Offer or waitlist</li></ol></a>
+    <a class="card typecard" href="#/schools?kind=private">${P.icon('columns')}<span class="num">${count(['private','preschool'])}</span><h3>Private & preschool</h3><p>Independent, Catholic, Christian, Jewish and Montessori schools, with published tuition.</p><ol class="flow"><li>Tour</li><li>Apply and ask about aid</li><li>Decision in March</li></ol></a>
   </div>
 </div></section>
 
@@ -295,7 +298,7 @@ P.ages = (H,id) => {
       <p class="lede">Pick the stage your child is in, or the one coming next. Each page covers what you are choosing between, how to get in, and what to do now.</p>
     </div>${P.banner('rainbow')}</div>
     <section><div class="wrap">
-      <div class="stages">${D.stages.map(s=>`<a href="#/ages/${s.id}"><span class="age">${s.age}</span><b>${s.label}</b><span class="d">${s.d}</span></a>`).join('')}</div>
+      <div class="stages">${D.stages.map(s=>`<a href="#/ages/${s.id}">${P.icon(s.id)}<span class="age">${s.age}</span><b>${s.label}</b><span class="d">${s.d}</span></a>`).join('')}</div>
       <div style="margin-top:40px" class="narrow">${H.calcBox()}</div>
     </div></section>`;
   }
