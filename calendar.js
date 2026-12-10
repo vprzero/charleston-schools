@@ -11,6 +11,7 @@ const longDay=s=>dt(s).toLocaleDateString('en-US',{weekday:'long',month:'long',d
 const clock=s=>{if(!s||s.length<16)return '';let h=+s.slice(11,13),m=s.slice(14,16);const ap=h<12?'am':'pm';h=h%12||12;return h+(m==='00'?'':':'+m)+' '+ap};
 const KINDS=[['Story time','#5B82B5'],['Arts and making','#D5573A'],['Games and play','#3E6A45'],['STEM','#E0A21A'],['Music and shows','#8E5C9B'],['Festivals and outings','#C2607A'],['More fun','#8C8676']];
 const KC=Object.fromEntries(KINDS);
+const KI={'Story time':'book','Arts and making':'palette','Games and play':'ball','STEM':'flask','Music and shows':'note','Festivals and outings':'balloon','More fun':'star','School deadline':'pencil','School calendar':'calendar','School tour':'search'};
 const AUD=[['','Everyone'],['little','Little ones, 0 to 5'],['kids','Kids'],['teens','Teens']];
 const AL={little:'Ages 0 to 5',kids:'Kids',teens:'Teens',all:'All ages'};
 const TRAD={1:['Lowcountry Oyster Festival at Boone Hall','https://boonehallplantation.com/'],2:['Southeastern Wildlife Exposition','https://sewe.com/'],3:['Cooper River Bridge Run and Kids Run (late March or early April)','https://bridgerun.com/'],4:['Cooper River Bridge Run and Kids Run (late March or early April)','https://bridgerun.com/'],5:['Spoleto and Piccolo Spoleto festivals begin','https://piccolospoleto.com/'],6:['Piccolo Spoleto, and summer reading at the library','https://www.ccpl.org/'],7:['Fourth of July fireworks at Patriots Point','https://www.patriotspoint.org/'],8:['Back to school: first-day dates are on the Dates page','#/dates'],9:['MOJA Arts Festival','https://mojafestival.com/'],10:['Coastal Carolina Fair in Ladson','https://coastalcarolinafair.org/'],11:['Holiday Festival of Lights opens at James Island County Park','https://www.ccprc.com/'],12:['Holiday Festival of Lights at James Island County Park','https://www.ccprc.com/']};
@@ -52,7 +53,7 @@ const item=(e,i)=>{const pl=plan(), on=!!pl[key(e)], c=e.school?'#1F2F4D':(KC[e.
   const when=e.school?(e.e&&e.e!==e.s&&!e.point?'':'')+'All day':e.ad?(e.e&&e.e.slice(0,10)!==e.s.slice(0,10)?'Through '+dt(e.e).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'All day'):clock(e.s)+(e.e&&clock(e.e)?'<br><small>to '+clock(e.e)+'</small>':'');
   const link=e.url.startsWith('#')?`<a href="${esc(e.url)}">${esc(e.t)}</a>`:`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>`;
   return `<li class="ev${e.school?' ev-school':''}" style="--kc:${c}"><div class="ev-t">${when}</div><div class="ev-b"><h4>${link}</h4>
-    <p class="ev-m">${e.school?'★':'<i class="kdot"></i>'} ${esc(e.k)}${e.aud?' · '+e.aud.map(a=>AL[a]).join(', '):''}${e.loc?' · '+esc(e.loc):''}${e.reg?' · sign-up needed':''}</p>${e.d?`<p class="ev-d">${esc(e.d)}</p>`:''}
+    <p class="ev-m"><span class="ev-k">${P.icon(KI[e.k]||'star','sm')}${esc(e.k)}</span>${e.aud?' · '+e.aud.map(a=>AL[a]).join(', '):''}${e.loc?' · '+esc(e.loc):''}${e.reg?' · sign-up needed':''}</p>${e.d?`<p class="ev-d">${esc(e.d)}</p>`:''}
     <p class="ev-a"><button class="linkbtn" data-plan="${i}" aria-pressed="${on}">${on?'♥ In my plan':'♡ Add to my plan'}</button><button class="linkbtn" data-ics="${i}">Add to my phone’s calendar</button></p></div></li>`};
 
 let SHOWN=[];
@@ -108,7 +109,7 @@ P.calendar=H=>{
     <div class="cal-main">
       <div>
         <div class="cal-grid" id="cal-grid"></div>
-        <div class="cal-legend">${KINDS.map(k=>`<span><i style="background:${k[1]}"></i>${k[0]}</span>`).join('')}<span>★ School date</span></div>
+        <div class="cal-legend">${KINDS.map(k=>`<span style="--kc:${k[1]}">${P.icon(KI[k[0]],'sm')}${k[0]}</span>`).join('')}<span>★ School date</span></div>
         <div class="cal-trad" id="cal-trad"></div>
       </div>
       <div class="cal-agenda" id="cal-agenda" aria-live="polite"></div>
@@ -155,6 +156,6 @@ P.calTeaserInit=()=>load().then(()=>{const el=document.getElementById('cal-tease
   const w=weekend(), t=TODAY(); let l=DATA.ev.filter(e=>w.some(d=>onDay(e,d))); let lab='This weekend';
   if(l.length<3){l=DATA.ev.filter(e=>(e.e||e.s).slice(0,10)>=t);lab='Coming up'}
   const seen=new Set(), pick=[]; ['Festivals and outings','Music and shows','STEM','Arts and making','Story time','Games and play','More fun'].forEach(k=>{const e=l.find(x=>x.k===k&&!seen.has(x.t)); if(e&&pick.length<3){pick.push(e);seen.add(e.t)}});
-  el.innerHTML=pick.length?pick.map(e=>`<a class="card typecard" href="#/calendar"><span class="kicker">${lab} · ${esc(e.k)}</span><h3>${esc(e.t)}</h3><p>${dt(e.s).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}${e.ad?'':', '+clock(e.s)}<br>${esc(e.loc)}</p><span class="more">${l.length} things on</span></a>`).join(''):'<div class="card"><p class="muted">Listings are refreshing. Open the guide to see the month.</p></div>';
+  el.innerHTML=pick.length?pick.map(e=>`<a class="card typecard" href="#/calendar">${P.sticker(KI[e.k]||'star',['sun','pink','green'][pick.indexOf(e)%3])}<span class="kicker">${lab} · ${esc(e.k)}</span><h3>${esc(e.t)}</h3><p>${dt(e.s).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}${e.ad?'':', '+clock(e.s)}<br>${esc(e.loc)}</p><span class="more">${l.length} things on</span></a>`).join(''):'<div class="card"><p class="muted">Listings are refreshing. Open the guide to see the month.</p></div>';
 });
 })();

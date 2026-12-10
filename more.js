@@ -56,7 +56,7 @@ const CI={center:'home','church-halfday':'clock',montessori:'preschool','head-st
 let CF={area:'',type:'',baby:false};
 const careCard=c=>`<article class="care">
   <div class="tags"><span class="tag k-${c.type==='center'?'charter':c.type==='church-halfday'?'private':c.type==='head-start'?'magnet':'preschool'}">${CT[c.type]||'Program'}</span>${c.abc_quality?`<span class="tag">ABC Quality ${esc(String(c.abc_quality).replace(/^ABC Quality:?\s*/i,''))}</span>`:''}</div>
-  <h3>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>`:esc(c.name)}</h3>
+  ${P.sticker?P.sticker(CI[c.type]||'home',c.type==='center'?'blue':c.type==='church-halfday'?'sun':c.type==='head-start'?'green':'pink','stk-sm'):''}<h3>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>`:esc(c.name)}</h3>
   <div class="meta">${esc(c.area)}${c.ages?' · '+esc(c.ages):''}</div>
   ${c.schedule?`<p><b>Hours:</b> ${esc(c.schedule)}</p>`:''}
   ${c.tuition?`<p><b>Cost:</b> ${esc(c.tuition.text)} <span class="muted">(${esc(c.tuition.year||'year not stated')})</span></p>`:''}

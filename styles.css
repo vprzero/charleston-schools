@@ -621,3 +621,16 @@ body[data-route=calendar] .page-head{--bg:var(--pink-wash)}
 .cal-chk input{width:auto!important;flex:none}
 @media(min-width:861px) and (max-width:1340px){.nav a{letter-spacing:.08em;padding:8px 8px;font-size:12px}}
 @media(min-width:821px) and (max-width:1120px){.top-in{flex-direction:column;align-items:stretch;height:auto;gap:0;padding-top:10px}.nav{margin:6px 0 0;justify-content:flex-start}}
+
+/* sticker icons and coastal motifs */
+.stk{display:inline-grid;place-items:center;width:56px;height:56px;flex:none;border-radius:47% 53% 55% 45%/52% 46% 54% 48%;background:var(--sun-wash);transform:rotate(-4deg)}
+.stk .ico{width:30px;height:30px;color:var(--ink);margin:0!important}
+.stk.t-blue{background:var(--blue-wash);transform:rotate(3deg)}.stk.t-pink{background:var(--pink-wash);transform:rotate(-2deg)}.stk.t-green{background:var(--green-wash);transform:rotate(5deg)}
+.blk .stk{background:var(--paper)}
+.stk-head{display:grid;margin-bottom:12px}.sec-head.center .stk-head{margin-left:auto;margin-right:auto}
+.stk-sm{width:42px;height:42px;position:absolute;top:18px;right:18px}.stk-sm .ico{width:22px;height:22px}.care{position:relative}
+.typecard .stk{margin-bottom:10px}
+dt .ico.sm{color:var(--accent);margin-right:7px;width:16px;height:16px}
+.tag .ico.sm{width:12px;height:12px;margin-right:5px;vertical-align:-2px;color:inherit}
+.ev-k{color:var(--ink);font-weight:600}.ev-k .ico.sm,.cal-legend .ico.sm{color:var(--kc);margin-right:5px;width:16px;height:16px}
+.motif{display:flex;gap:22px;align-items:center;margin-bottom:18px;flex-wrap:wrap}.motif .ico{width:30px;height:30px;color:var(--sun);opacity:.9}
