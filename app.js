@@ -198,6 +198,7 @@ function viewSchool(id){
         ${row('Founded',s.founded?esc(s.founded):'')}
         ${row(paid?'Tuition':'Cost',`${p.main}<br><span class="small muted">${esc(p.sub)}</span>${s.tuition&&s.tuition.url?` · <a class="small" href="${esc(s.tuition.url)}" target="_blank" rel="noopener">tuition page ↗</a>`:''}`)}
         ${row('How to get in',s.admitLong?s.admitLong:esc(s.admit||''))}
+        ${P.schoolExtra?P.schoolExtra(s):''}
         ${row('Financial aid',s.aid?esc(s.aid):'')}
         ${row('State report card',s.rating?`${esc(s.rating.label)} <span class="small muted">(${esc(s.rating.year)} overall rating)</span>`:'')}
         ${row('Good to know',s.note?s.note:'')}
@@ -232,6 +233,7 @@ function viewCompare(){
       ${r('Programs',s=>(s.tags||[]).map(esc).join(', '))}
       ${r('Financial aid',s=>esc(s.aid))}
       ${r('Report card',s=>s.rating?`${esc(s.rating.label)} (${esc(s.rating.year)})`:'')}
+      ${P.cmpRows?P.cmpRows(r):''}
       ${r('Founded',s=>esc(s.founded))}
       ${r('Website',s=>s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">Visit ↗</a>`:'')}
       <tr><th></th>${list.map(s=>`<td><button class="linkbtn" data-uncmp="${s.id}">Remove</button></td>`).join('')}</tr>
@@ -315,6 +317,8 @@ const H = {esc,fmt,fmtShort,daysTo,dateRow,upcoming,checklist,calcBox,schoolCard
 const routes = [
   [/^$/, ()=>({html:P.home(H),nav:'',title:'',after:()=>P.pathInit(H)})],
   [/^mylist$/, ()=>({html:P.mylist(H),nav:'mylist',title:'My shortlist',after:()=>P.mylistInit(H)})],
+  [/^care$/, ()=>({html:P.care(H),nav:'ages',title:'Child care and preschool',after:P.careInit})],
+  [/^support$/, ()=>({html:P.support(H),nav:'',title:'Extra help'})],
   [/^insider$/, ()=>({html:P.insider(H),nav:'insider',title:'Insider notes'})],
   [/^ages(?:\/([a-z]+))?$/, m=>({html:P.ages(H,m[1]),nav:'ages',title:'By age'})],
   [/^schools(\?.*)?$/, m=>({html:viewSchools(m[1]),nav:'schools',title:'Find a school',after:bindSchools})],

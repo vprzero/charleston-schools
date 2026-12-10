@@ -139,7 +139,7 @@ P.dates = H => {
     <span class="script">Mark your calendar</span>
     <h1>Dates and deadlines</h1>
     <p class="lede">Application windows for the school year starting August 2027, and the days off left in this one. The list updates itself as dates pass.</p>
-    <div class="stage-tabs"><a href="#/dates#season">The season at a glance</a><a href="#/dates#apply">Applications and aid</a><a href="#/dates#year">The yearly rhythm</a><a href="#/dates#calendars">School calendars</a></div>
+    <div class="stage-tabs"><a href="#/dates#season">The season at a glance</a><a href="#/dates#apply">Applications and aid</a><a href="#/dates#visits">Tours and open houses</a><a href="#/dates#year">The yearly rhythm</a><a href="#/dates#calendars">School calendars</a></div>
   </div></div>
 
   <section id="season"><div class="wrap">
@@ -151,6 +151,8 @@ P.dates = H => {
     <div class="sec-head"><div><span class="kicker">For August 2027</span><h2>Applications and aid</h2><p>Each line links to the page the date came from. Schools not listed here either take applications all year or had not posted fall 2027 dates when this guide was checked.</p></div></div>
     <div class="dates">${apply.map(H.dateRow).join('')}${tbc.map(H.dateRow).join('')}</div>
   </div></section>
+
+  ${P.visits?P.visits(H):''}
 
   <section id="year"><div class="wrap">
     <div class="sec-head"><div><span class="kicker">Every year</span><h2>The yearly rhythm</h2><p>The exact dates move a little each year. The pattern does not.</p></div></div>

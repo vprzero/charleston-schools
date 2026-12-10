@@ -92,6 +92,15 @@ ${P.pathfinder()}
   </div>
 </div></section>
 
+<section><div class="wrap">
+  <div class="sec-head center"><div><span class="script">More in the guide</span><h2>The bits parents ask for next</h2></div></div>
+  <div class="g3">
+    <a class="card typecard" href="#/care">${P.icon('baby')}<h3>Child care and preschool</h3><p>${D.more?D.more.care.length:''} programs for birth to five, with hours, published prices and how to get a place.</p><span class="more">Browse programs</span></a>
+    <a class="card typecard" href="#/support">${P.icon('bulb')}<h3>Extra help</h3><p>Special education, gifted testing, after-school care, English learners and military moves, district by district.</p><span class="more">Who to call</span></a>
+    <a class="card typecard" href="#/mylist">${P.icon('list')}<h3>My shortlist</h3><p>Save schools, keep tour notes, track where each application stands, then print it.</p><span class="more">Open my list</span></a>
+  </div>
+</div></section>
+
 <section class="blk b-pink last"><div class="wrap narrow">
   <span class="script">Quick answers</span>
   <h2 style="margin-bottom:22px">The questions everyone asks first</h2>
@@ -311,7 +320,7 @@ P.ages = (H,id) => {
     <div class="stage-tabs">${D.stages.map(s=>`<a href="#/ages/${s.id}" class="${s.id===st.id?'on':''}">${s.label}</a>`).join('')}</div>
   </div></div>
   <section><div class="wrap two">
-    <div>${stageBody[st.id](H)}</div>
+    <div>${st.id==='baby'||st.id==='preschool'?`<a class="jump" href="#/care">${P.icon('preschool')}<span><b>Browse ${D.more?D.more.care.length:''} child care and preschool programs</b>Full-day centers, church half-day preschools, Montessori and Head Start, by area.</span></a>`:`<a class="jump" href="#/support">${P.icon('bulb')}<span><b>Need something extra?</b>Special education, gifted programs, after-school care and English learner support in each district.</span></a>`}${stageBody[st.id](H)}</div>
     <aside>
       <div class="side-box" style="position:static">
         <h4>Do this</h4>
