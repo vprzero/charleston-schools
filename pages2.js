@@ -21,7 +21,7 @@ P.moving = H => {
     <div class="stage-tabs">
       <a href="#/moving#districts">1. Districts</a><a href="#/moving#timing">2. Timing</a><a href="#/moving#first-week">3. First week</a><a href="#/moving#paperwork">4. Paperwork</a><a href="#/moving#different">5. What's different here</a>
     </div>
-  </div></div>
+  </div>${P.banner('bridge')}</div>
 
   <section id="districts"><div class="wrap">
     <div class="sec-head"><div><span class="kicker">Step 1 · Before you pick a house</span><h2>Three school districts, and the county line decides</h2>
@@ -285,6 +285,10 @@ P.about = H => {
       <li><b>Child care prices.</b> No official local price list exists. The figures here are estimates and are labelled that way.</li>
       <li><b>Anything marked “last cycle”.</b> A few schools block automated reading of their sites or had not posted new dates.</li>
     </ul>
+
+    <h2>Photographs</h2>
+    <p>The photographs are from Wikimedia Commons and are used under the licence shown. Each credit links to the original.</p>
+    <ul>${Object.values(P.photos).map(p=>`<li>${p.cap}${p.area?', '+p.area:''}: ${ext(p.page,p.by)}, ${p.lic}</li>`).join('')}</ul>
 
     <h2>Main sources</h2>
     <ul>

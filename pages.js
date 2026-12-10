@@ -6,6 +6,19 @@ const ext = (url,text) => `<a href="${url}" target="_blank" rel="noopener">${tex
 P.ext = ext;
 
 /* ================= HOME ================= */
+const C='https://commons.wikimedia.org/wiki/File:';
+P.photos = {
+  broad:{src:'img/broad-street.jpg',alt:'Broad Street in downtown Charleston, with the white steeple of St. Michael’s Church',cap:'Broad Street and St. Michael’s Church, downtown',by:'Warren LeMay',lic:'CC0',page:C+'Broad_Street,_French_Quarter,_Charleston,_SC_(49451698933).jpg'},
+  bridge:{src:'img/ravenel-bridge.jpg',alt:'The Arthur Ravenel Jr. Bridge over the Cooper River',cap:'The Ravenel Bridge, between downtown Charleston and Mount Pleasant',by:'DXR',lic:'CC BY-SA 4.0',page:C+'Arthur_Ravenel_Jr_Bridge,_West_Partial_View_20160704_1.jpg'},
+  rainbow:{src:'img/rainbow-row.jpg',alt:'Pastel row houses and palmetto trees on East Bay Street',cap:'Rainbow Row, East Bay Street',pos:'50% 22%',by:'Thomson200',lic:'CC0',page:C+'Rainbow_Row_Charleston_July_2024_1.jpg'},
+  shem:{src:'img/shem-creek.jpg',alt:'Boats moored along Shem Creek',cap:'Shem Creek',area:'Mount Pleasant',by:'Lightbulb Noob',lic:'CC BY-SA 4.0',page:C+'Shem_Creek,_Mount_Pleasant,_SC.jpg'},
+  oak:{src:'img/angel-oak.jpg',alt:'The spreading limbs of the Angel Oak',cap:'The Angel Oak',area:'Johns Island',by:'Galen Parks Smith',lic:'CC BY-SA 3.0',page:C+'Angel_Oak_Johns_Island_SC_horz.jpg'},
+  folly:{src:'img/folly-pier.jpg',alt:'Folly Beach pier under a cloudy sky',cap:'Folly Beach pier',area:'James Island',by:'Brian Stansberry',lic:'CC BY 3.0',page:C+'Folly-beach-pier-sc1.jpg'},
+  summerville:{src:'img/summerville.jpg',alt:'Summerville Town Hall behind trees and flags',cap:'Town Hall',area:'Summerville',by:'Thunder60447',lic:'CC BY 4.0',page:C+'Townhall_of_Summerville,_South_Carolina,_U.S.A.jpg'}
+};
+P.photo = (k,cls) => { const p=P.photos[k]; return `<figure class="photo ${cls||''}"><img src="${p.src}" style="object-position:${p.pos||'50% 50%'}" alt="${p.alt}" loading="lazy" decoding="async"><figcaption><span>${p.cap}</span><a href="${p.page}" target="_blank" rel="noopener">Photo: ${p.by}, ${p.lic}</a></figcaption></figure>`; };
+P.banner = k => `<div class="wrap">${P.photo(k,'banner')}</div>`;
+
 P.home = H => {
   const C = D.ccsd;
   const key = e => H.daysTo(e.date)<0 ? e.end : e.date;
@@ -27,7 +40,9 @@ P.home = H => {
     <div class="dates" style="border-top:0">${next.map(e=>`<div style="padding:10px 0;border-bottom:1px solid var(--rule-2)"><div class="mono" style="color:var(--accent-ink)">${e.end&&H.daysTo(e.date)<0?'Closes '+H.fmt(e.end):H.fmt(e.date)}</div><div style="font-weight:600;font-size:14.5px;line-height:1.35;margin-top:2px">${H.esc(e.title)}</div></div>`).join('')}</div>
     <p style="margin-top:12px"><a class="more" href="#/dates">All dates and deadlines</a></p>
   </div>
-</div></div>
+</div>
+${P.banner('broad')}
+</div>
 
 <section><div class="wrap">
   <div class="sec-head"><div><span class="kicker">By age</span><h2>How old is your child?</h2><p>Each stage has different choices, different deadlines and a different way in.</p></div></div>
@@ -61,6 +76,8 @@ P.home = H => {
 
 <section><div class="wrap">
   <div class="sec-head"><div><span class="kicker">The directory</span><h2>${D.schools.length} schools, each one checked against its own website</h2><p>Filter by area, age, type and cost, then line up to four side by side.</p></div><a class="more" href="#/schools">Open the directory</a></div>
+  <div class="places">${['shem','oak','folly','summerville'].map(k=>{const p=P.photos[k];const n=D.schools.filter(x=>x.area===p.area).length;return `<a href="#/schools?area=${encodeURIComponent(p.area)}"><img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async"><span class="mono">${p.cap}</span><b>${p.area}</b><span class="n">${n} schools listed</span></a>`}).join('')}</div>
+  <p class="fine" style="margin:10px 0 28px">Photographs from Wikimedia Commons. <a href="#/about">Credits</a>.</p>
   <div class="g4">
     <a class="card" href="#/schools?kind=zoned"><span class="num">${count(['zoned'])}</span><h3>Zoned public</h3><p>The neighborhood school your address is assigned to. Free, and guaranteed.</p></a>
     <a class="card" href="#/schools?kind=magnet"><span class="num">${count(['magnet'])}</span><h3>Magnet & choice</h3><p>District schools you apply to: by lottery, by academic record or by audition.</p></a>
@@ -272,7 +289,7 @@ P.ages = (H,id) => {
       <div class="crumb"><a href="#/">Home</a> / By age</div>
       <h1>From the first daycare tour to senior year</h1>
       <p class="lede">Pick the stage your child is in, or the one coming next. Each page covers what you are choosing between, how to get in, and what to do now.</p>
-    </div></div>
+    </div>${P.banner('rainbow')}</div>
     <section><div class="wrap">
       <div class="stages">${D.stages.map(s=>`<a href="#/ages/${s.id}"><span class="age">${s.age}</span><b>${s.label}</b><span class="d">${s.d}</span></a>`).join('')}</div>
       <div style="margin-top:40px" class="narrow">${H.calcBox()}</div>
