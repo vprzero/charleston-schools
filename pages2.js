@@ -15,7 +15,7 @@ P.moving = H => {
   </div>`;
   return `<div class="page-head"><div class="wrap">
     <div class="crumb"><a href="#/">Home</a> / Moving here</div>
-    <span class="kicker">For families relocating</span>
+    <span class="script">Welcome, y’all!</span>
     <h1>Moving to Charleston with kids</h1>
     <p class="lede">What to sort out before you choose a house, what to do the week you arrive, and the handful of South Carolina rules that are different from wherever you are coming from.</p>
     <div class="stage-tabs">
@@ -132,6 +132,7 @@ P.dates = H => {
   const calRows = D.calendars||[];
   return `<div class="page-head"><div class="wrap">
     <div class="crumb"><a href="#/">Home</a> / Dates</div>
+    <span class="script">Mark your calendar</span>
     <h1>Dates and deadlines</h1>
     <p class="lede">Application windows for the school year starting August 2027, and the days off left in this one. The list updates itself as dates pass.</p>
     <div class="stage-tabs"><a href="#/dates#apply">Applications and aid</a><a href="#/dates#year">The yearly rhythm</a><a href="#/dates#calendars">School calendars</a></div>
@@ -175,6 +176,7 @@ P.cost = H => {
   const nop = D.schools.filter(s=>(s.kind==='private'||s.kind==='preschool') && (!s.tuition || s.tuition.lo==null));
   return `<div class="page-head"><div class="wrap">
     <div class="crumb"><a href="#/">Home</a> / Cost and aid</div>
+    <span class="script">Let’s talk money</span>
     <h1>What school costs here, and who helps pay</h1>
     <p class="lede">Published tuition at ${priv.length} private schools, the state scholarship that now covers private tuition, and what “free” public school leaves out.</p>
     <div class="stage-tabs"><a href="#/cost#tuition">Tuition</a><a href="#/cost#aid">School aid</a><a href="#/cost#estf">State scholarships</a><a href="#/cost#early">Child care and pre-K</a><a href="#/cost#public">Public school costs</a></div>
@@ -266,6 +268,7 @@ P.about = H => {
   const n=D.schools.length;
   return `<div class="page-head"><div class="wrap">
     <div class="crumb"><a href="#/">Home</a> / Sources and method</div>
+    <span class="script">The fine print</span>
     <h1>Sources and method</h1>
     <p class="lede">Where the facts in this guide come from, what it leaves out, and how far to trust it.</p>
   </div></div>

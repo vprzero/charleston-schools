@@ -25,32 +25,35 @@ P.home = H => {
   const next = H.upcoming(0, e=>e.cat!=='calendar').sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0).slice(0,4);
   const count = k => D.schools.filter(s=>k.includes(s.kind)).length;
   return `
-<div class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="kicker">Charleston, South Carolina · Checked ${D.meta.verified}</span>
-    <h1>Every school option in Charleston, from the first daycare tour to <em>senior year</em>.</h1>
-    <p class="lede">Public, magnet, charter and private schools across Charleston, Berkeley and Dorchester counties, with this year's real deadlines and prices. For parents who live here, and for families about to.</p>
-    <div class="btn-row">
-      <a class="btn" href="#/ages">Start with your child's age</a>
-      <a class="btn ghost" href="#/moving">Moving to Charleston</a>
+<div class="hero">
+  <div class="hero-split">
+    <div class="hero-pic">${(()=>{const b=P.photos.broad;return `<figure class="arch"><img src="${b.src}" alt="${b.alt}" style="object-position:84% 12%"><figcaption>${b.cap} <a href="${b.page}" target="_blank" rel="noopener">Photo: ${b.by}, ${b.lic}</a></figcaption></figure>`})()}</div>
+    <div class="hero-txt">
+      <span class="script">Welcome to the Lowcountry!</span>
+      <h1>Finding a school in Charleston, from the first daycare tour to <em>senior year</em></h1>
+      <p class="lede">Deep breath. Every public, magnet, charter and private option in Charleston, Berkeley and Dorchester counties is in here, with this year's real deadlines and prices, explained the way a neighbor would over the fence.</p>
+      <ul class="hero-links">
+        <li><a href="#/ages">Start with your child's age</a></li>
+        <li><a href="#/moving">Just moved here, or about to</a></li>
+        <li><a href="#/dates">What's due, and when</a></li>
+        <li><a href="#/schools">Browse all ${D.schools.length} schools</a></li>
+      </ul>
     </div>
   </div>
-  <div class="stamp">
-    <h4>Coming up next</h4>
-    <div class="dates" style="border-top:0">${next.map(e=>`<div style="padding:10px 0;border-bottom:1px solid var(--rule-2)"><div class="mono" style="color:var(--accent-ink)">${e.end&&H.daysTo(e.date)<0?'Closes '+H.fmt(e.end):H.fmt(e.date)}</div><div style="font-weight:600;font-size:14.5px;line-height:1.35;margin-top:2px">${H.esc(e.title)}</div></div>`).join('')}</div>
-    <p style="margin-top:12px"><a class="more" href="#/dates">All dates and deadlines</a></p>
-  </div>
-</div>
-${P.banner('broad')}
 </div>
 
-<section><div class="wrap">
-  <div class="sec-head"><div><span class="kicker">By age</span><h2>How old is your child?</h2><p>Each stage has different choices, different deadlines and a different way in.</p></div></div>
-  <div class="stages">${D.stages.map(s=>`<a href="#/ages/${s.id}"><span class="age">${s.age}</span><b>${s.label}</b><span class="d">${s.d}</span></a>`).join('')}</div>
+<section class="upnext"><div class="wrap">
+  <div class="sec-head"><div><span class="script">On the calendar</span><h2>Coming up next</h2></div><a class="more" href="#/dates">All dates and deadlines</a></div>
+  <div class="g4 notes">${next.map(e=>`<div class="note"><span class="when">${e.end&&H.daysTo(e.date)<0?'Closes '+H.fmt(e.end):H.fmt(e.date)}</span><b>${H.esc(e.title)}</b></div>`).join('')}</div>
 </div></section>
 
 <section><div class="wrap">
-  <div class="sec-head"><div><span class="kicker">Before anything else</span><h2>Four things that catch families out</h2></div></div>
+  <div class="sec-head center"><div><span class="script">Start here</span><h2>How old is your kiddo?</h2><p>Every stage has its own choices, its own deadlines and its own way in. Pick one and take it from there.</p></div></div>
+  <div class="stages">${D.stages.map(s=>`<a href="#/ages/${s.id}"><span class="age">${s.age}</span><b>${s.label}</b><span class="d">${s.d}</span></a>`).join('')}</div>
+</div></section>
+
+<section class="blk b-blue"><div class="wrap">
+  <div class="sec-head"><div><span class="script">Insider notes</span><h2>Four things nobody tells you until it’s too late</h2></div></div>
   <div class="g2">
     <div class="card"><span class="num">01</span><h3>The county line picks your school district, not the city name.</h3><p>Daniel Island is in the City of Charleston but in Berkeley County schools. A Summerville address can be in any of three districts. North Charleston is split between two. Check the exact address before you sign anything.</p><a class="more" href="#/moving#districts">Which district is which</a></div>
     <div class="card"><span class="num">02</span><h3>Winter is application season for the following August.</h3><p>Private school deadlines run from mid-December to mid-February. Public choice, magnet and charter lotteries are open from December to early March. By spring, the well-known options are full.</p><a class="more" href="#/dates">See the dates</a></div>
@@ -61,9 +64,9 @@ ${P.banner('broad')}
 
 <section><div class="wrap g2" style="align-items:start">
   ${H.calcBox()}
-  <div class="card" style="border-color:var(--ink);padding:24px">
-    <span class="kicker">New to town</span>
-    <h3>Moving to Charleston, or just arrived?</h3>
+  <div class="card movecard">
+    <span class="script">New in town?</span>
+    <h3>Moving here, or still surrounded by boxes?</h3>
     <p>A step-by-step guide: how to tell which district an address is in, what paperwork South Carolina wants that your last state did not, and what you can still apply for depending on when you land.</p>
     <ul style="margin:10px 0 4px 18px;font-size:14.5px;color:var(--ink-2)">
       <li>District and high school for every part of the metro</li>
@@ -75,7 +78,7 @@ ${P.banner('broad')}
 </div></section>
 
 <section><div class="wrap">
-  <div class="sec-head"><div><span class="kicker">The directory</span><h2>${D.schools.length} schools, each one checked against its own website</h2><p>Filter by area, age, type and cost, then line up to four side by side.</p></div><a class="more" href="#/schools">Open the directory</a></div>
+  <div class="sec-head"><div><span class="script">Go exploring</span><h2>${D.schools.length} schools, every one checked against its own website</h2><p>Filter by neighborhood, age, type and cost, then line up your favorites side by side.</p></div><a class="more" href="#/schools">Open the directory</a></div>
   <div class="places">${['shem','oak','folly','summerville'].map(k=>{const p=P.photos[k];const n=D.schools.filter(x=>x.area===p.area).length;return `<a href="#/schools?area=${encodeURIComponent(p.area)}"><img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async"><span class="mono">${p.cap}</span><b>${p.area}</b><span class="n">${n} schools listed</span></a>`}).join('')}</div>
   <p class="fine" style="margin:10px 0 28px">Photographs from Wikimedia Commons. <a href="#/about">Credits</a>.</p>
   <div class="g4">
@@ -86,9 +89,9 @@ ${P.banner('broad')}
   </div>
 </div></section>
 
-<section><div class="wrap narrow">
-  <span class="kicker">Short answers</span>
-  <h2 style="margin-bottom:22px">Questions parents ask first</h2>
+<section class="blk b-pink last"><div class="wrap narrow">
+  <span class="script">Quick answers</span>
+  <h2 style="margin-bottom:22px">The questions everyone asks first</h2>
   <details><summary>When does my child start kindergarten?</summary><div class="a">A child must be 5 on or before September 1 to start kindergarten that August, and 4 on or before September 1 for 4K. Kindergarten is part of compulsory schooling in South Carolina, though a parent can sign a waiver at the district office for a child who is not yet 6. Use the <a href="#/">birthday calculator</a> above for your child's years.</div></details>
   <details><summary>How do I find out which public school we are zoned for?</summary><div class="a">Each district has an address lookup: ${C?ext(C.lookupUrl,'Charleston County'):''}, ${ext(D.districts[1].lookup,'Berkeley County')} and ${ext(D.districts[2].lookup,'Dorchester Two')}. Start with the county on the property record, because that decides the district. <a href="#/moving#districts">More on districts</a>.</div></details>
   <details><summary>Is there help paying for private school?</summary><div class="a">Three kinds. Most private schools give need-based aid from their own budgets. The state's Education Scholarship Trust Fund pays $7,795 per student for 2027–28 to families under an income limit ($165,000 for a family of four), and applications open in stages from January 15, 2027. Students with documented exceptional needs have a separate scholarship of up to $11,000. <a href="#/cost">Cost and aid</a>.</div></details>
@@ -287,6 +290,7 @@ P.ages = (H,id) => {
   if(!st){
     return `<div class="page-head"><div class="wrap">
       <div class="crumb"><a href="#/">Home</a> / By age</div>
+      <span class="script">One stage at a time</span>
       <h1>From the first daycare tour to senior year</h1>
       <p class="lede">Pick the stage your child is in, or the one coming next. Each page covers what you are choosing between, how to get in, and what to do now.</p>
     </div>${P.banner('rainbow')}</div>

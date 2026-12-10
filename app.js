@@ -145,6 +145,7 @@ function viewSchools(arg){
   const nPriv=D.schools.filter(s=>s.kind==='private'||s.kind==='preschool').length;
   return `<div class="page-head"><div class="wrap">
     <div class="crumb"><a href="#/">Home</a> / Schools</div>
+    <span class="script">Go exploring</span>
     <h1>Find a school</h1>
     <p class="lede">${D.schools.length} schools across the Charleston area: ${nPriv} private and ${D.schools.length-nPriv} public magnet, charter and zoned. Each entry links to the page the figures came from. This is a working shortlist, not every school in three counties. <a href="#/about">How the list was built</a>.</p>
   </div></div>
@@ -330,6 +331,7 @@ function render(){
   for(const [re,fn] of routes){const m=h.match(re);if(m){r=fn(m);break}}
   if(!r) r={html:`<div class="page-head"><div class="wrap"><h1>Page not found</h1><p class="lede"><a href="#/">Back to the start</a></p></div></div>`,nav:'',title:'Not found'};
   $('#app').innerHTML=r.html;
+  document.body.dataset.route=r.nav||(h?'other':'home');
   document.title=(r.title?r.title+' · ':'')+'Charleston School Guide';
   $$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===r.nav));
   bindChecklists(); bindCalc(); if(r.after) r.after();
