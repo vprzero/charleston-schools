@@ -634,3 +634,8 @@ dt .ico.sm{color:var(--accent);margin-right:7px;width:16px;height:16px}
 .tag .ico.sm{width:12px;height:12px;margin-right:5px;vertical-align:-2px;color:inherit}
 .ev-k{color:var(--ink);font-weight:600}.ev-k .ico.sm,.cal-legend .ico.sm{color:var(--kc);margin-right:5px;width:16px;height:16px}
 .motif{display:flex;gap:22px;align-items:center;margin-bottom:18px;flex-wrap:wrap}.motif .ico{width:30px;height:30px;color:var(--sun);opacity:.9}
+/* header: bold sans wordmark, pushed to the far left */
+.top-in{max-width:none;padding-left:32px;padding-right:32px;gap:48px}
+.brand b{font-family:var(--sans,'Figtree',sans-serif);font-weight:800;font-size:19px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.brand b em{font-style:normal;color:var(--ink)}
+@media(max-width:820px){.top-in{padding-left:24px;padding-right:24px}.brand b{font-size:17px}}
