@@ -151,6 +151,7 @@ window.PMAP_INIT=()=>{
   root.querySelector('.pmap-chips').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; dirty=true;
     root.querySelectorAll('.pmap-chips button').forEach(x=>x.classList.toggle('on',x===b))});
   let rt; window.addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{if(cv.isConnected){layout(); dirty=true}},120)});
+  window.PMAP_NEAR=(lat,lon)=>{if(!cv.isConnected)return '';let b=0,bd=1e9;areas.forEach((A,i)=>{const d=Math.hypot((A.lat-lat),(A.lon-lon)*.84);if(d<bd){bd=d;b=i}});if(bd>.25)return '';pick(b);return areas[b].a.name};
   layout(); showPanel(); requestAnimationFrame(draw);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{dirty=true});
 };

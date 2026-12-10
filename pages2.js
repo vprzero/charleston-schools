@@ -31,6 +31,8 @@ P.moving = H => {
     </div>
     <div class="callout" style="margin-top:28px"><b>Do the lookup on the exact address, not the neighborhood.</b> Attendance lines get redrawn when new schools open. Berkeley County redrew its lines for 2026–27, so a listing written last year can name the wrong school. And being zoned for a school does not always mean a seat: Cane Bay Elementary and Cane Bay Middle are capped, and overflow students are bused elsewhere.</div>
 
+    ${P.finder?P.finder():''}
+
     ${window.PMAP_HTML?window.PMAP_HTML():''}
 
     <h3 style="margin:52px 0 6px">Area by area, in full</h3>

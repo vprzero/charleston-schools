@@ -79,7 +79,7 @@ function schoolCard(s){
     <div class="side">
       <div class="price">${p.main}<small>${esc(p.sub)}</small></div>
       ${s.admit?`<div class="adm">${esc(s.admit)}</div>`:''}
-      <label class="cmp"><input type="checkbox" data-cmp="${s.id}" ${cmp?'checked':''}> Compare</label>
+      <div class="side-act">${P.saveBtn(s.id)}<label class="cmp"><input type="checkbox" data-cmp="${s.id}" ${cmp?'checked':''}> Compare</label></div>
     </div>
   </article>`;
 }
@@ -184,6 +184,7 @@ function viewSchool(id){
     <p class="lede">${esc(s.blurb||'')}</p>
     <div class="btn-row">
       ${s.url?`<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">School website ↗</a>`:''}
+      ${P.saveBtn(s.id,true)}
       <label class="btn ghost" style="cursor:pointer"><input type="checkbox" data-cmp="${s.id}" ${compare.has(s.id)?'checked':''} style="accent-color:var(--accent)"> Add to compare</label>
     </div>
   </div></div>
@@ -313,12 +314,13 @@ const H = {esc,fmt,fmtShort,daysTo,dateRow,upcoming,checklist,calcBox,schoolCard
 };
 const routes = [
   [/^$/, ()=>({html:P.home(H),nav:'',title:'',after:()=>P.pathInit(H)})],
+  [/^mylist$/, ()=>({html:P.mylist(H),nav:'mylist',title:'My shortlist',after:()=>P.mylistInit(H)})],
   [/^insider$/, ()=>({html:P.insider(H),nav:'insider',title:'Insider notes'})],
   [/^ages(?:\/([a-z]+))?$/, m=>({html:P.ages(H,m[1]),nav:'ages',title:'By age'})],
   [/^schools(\?.*)?$/, m=>({html:viewSchools(m[1]),nav:'schools',title:'Find a school',after:bindSchools})],
   [/^school\/([a-z0-9-]+)$/, m=>({html:viewSchool(m[1]),nav:'schools',title:(byId(m[1])||{}).name||'School'})],
   [/^compare$/, ()=>({html:viewCompare(),nav:'schools',title:'Compare schools'})],
-  [/^moving$/, ()=>({html:P.moving(H),nav:'moving',title:'Moving to Charleston',after:window.PMAP_INIT})],
+  [/^moving$/, ()=>({html:P.moving(H),nav:'moving',title:'Moving to Charleston',after:()=>{window.PMAP_INIT();P.finderInit()}})],
   [/^dates$/, ()=>({html:P.dates(H),nav:'dates',title:'Dates and deadlines'})],
   [/^cost$/, ()=>({html:P.cost(H),nav:'cost',title:'Cost and aid'})],
   [/^about$/, ()=>({html:P.about(H),nav:'',title:'Sources and method'})]
