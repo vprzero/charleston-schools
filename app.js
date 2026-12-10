@@ -315,8 +315,9 @@ const H = {esc,fmt,fmtShort,daysTo,dateRow,upcoming,checklist,calcBox,schoolCard
   miniList(list){return `<div>${list.map(schoolCard).join('')}</div>`}
 };
 const routes = [
-  [/^$/, ()=>({html:P.home(H),nav:'',title:'',after:()=>P.pathInit(H)})],
+  [/^$/, ()=>({html:P.home(H),nav:'',title:'',after:()=>{P.pathInit(H);P.calTeaserInit&&P.calTeaserInit()}})],
   [/^mylist$/, ()=>({html:P.mylist(H),nav:'mylist',title:'My shortlist',after:()=>P.mylistInit(H)})],
+  [/^calendar$/, ()=>({html:P.calendar(H),nav:'calendar',title:'Family Activity Guide',after:P.calendarInit})],
   [/^care$/, ()=>({html:P.care(H),nav:'ages',title:'Child care and preschool',after:P.careInit})],
   [/^support$/, ()=>({html:P.support(H),nav:'',title:'Extra help'})],
   [/^insider$/, ()=>({html:P.insider(H),nav:'insider',title:'Insider notes'})],

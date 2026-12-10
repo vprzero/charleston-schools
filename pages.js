@@ -92,6 +92,8 @@ ${P.pathfinder()}
   </div>
 </div></section>
 
+${P.calTeaser?P.calTeaser():''}
+
 <section><div class="wrap">
   <div class="sec-head center"><div><span class="script">More in the guide</span><h2>The bits parents ask for next</h2></div></div>
   <div class="g3">
